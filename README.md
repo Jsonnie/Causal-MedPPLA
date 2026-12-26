@@ -1,9 +1,33 @@
-# Causal-MedPPLA
+# Causal-MedPPLA: Cross-Hospital Intraoperative Deterioration Forecasting and Counterfactual Intervention
 
 Official PyTorch implementation for:
 
 > **Personalized Orthogonal Subspace Projection on a Shared Physiological Manifold Enables Cross-Hospital Intraoperative Deterioration Forecasting and Counterfactual Intervention**  
 > Weizhi Nie, Zhen Qu, Rihao Chang*, Weijie Wang, Qiang Li, Keliang Xie, Lihai Chen*, and E Wang*
+>
+> [Manuscript (PDF)](main_npj.pdf) | [Supplementary material (PDF)](supplement_npj.pdf)
+## Motivation
+
+Patients undergoing the same surgical stress can have different physiological trajectories, and models trained at one hospital may lose accuracy at another. This work studies personalized forecasting of intraoperative deterioration and vasopressor response across hospitals.
+
+## Framework
+
+![Causal-MedPPLA framework](figures/fig1_framework_overview.jpg)
+
+Causal-MedPPLA maps intraoperative physiology onto a shared latent manifold and projects each patient's state onto personalized low-rank clinical subspaces selected from preoperative profiles. It combines forecasting, counterfactual treatment-effect estimation, and few-shot adaptation to new hospitals.
+
+![Orthogonal projection mechanism](figures/fig6_orthogonal_projection_mechanism.jpg)
+
+## Results reported in the manuscript
+
+The manuscript reports evaluation across four cardiac surgical centers in South Korea and China, covering 25,370 operations and 962,461 windows. In five-fold internal validation on INSPIRE, it reports IOH AUROC of 0.901, Causal-IOH AUROC of 0.906, and ECE of 0.006.
+
+Across three external Chinese hospitals, the manuscript reports crisis AUROC of 0.7903 when the shared manifold is frozen and subspaces are tuned. Under full adaptation, it reports external IOH AUROC of 0.7554 and crisis AUROC of 0.8175. These are manuscript-reported results, not independently verified here.
+
+[Internal validation and DCA](figures/fig2_internal_5fold_dca.pdf) | [Few-shot adaptation](figures/fig3_fewshot_vs_lora.pdf) | [Cross-center endotypes](figures/fig4_cross_center_endotypes.pdf) | [Causal PEHE and cases](figures/fig5_causal_pehe_and_cases.pdf)
+
+The repository includes experiment summaries, not raw clinical cohort data. See Data Preparation below for access and preparation details.
+
 
 ## Overview
 
