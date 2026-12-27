@@ -1,5 +1,8 @@
 # Causal-MedPPLA: Cross-Hospital Intraoperative Deterioration Forecasting and Counterfactual Intervention
 
+**Version 2.0:** See [v2.0/README.md](v2.0/README.md) for the updated manuscript, supplement, research code, results, and reproduction limitations. The original v1.0 materials and documentation remain in the repository root below.
+
+
 Official PyTorch implementation for:
 
 > **Personalized Orthogonal Subspace Projection on a Shared Physiological Manifold Enables Cross-Hospital Intraoperative Deterioration Forecasting and Counterfactual Intervention**  
